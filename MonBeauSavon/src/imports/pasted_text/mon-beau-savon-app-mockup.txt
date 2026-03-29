@@ -1,0 +1,84 @@
+CONTEXTE & CONCEPT CENTRAL
+Tu es un designer UX/UI expert. Génère une maquette complète pour une application mobile e-commerce nommée "Mon Beau Savon".
+
+CONCEPT CLÉ — LE CADEAU 2-EN-1 :
+Le produit vendu est un coffret cadeau surprise. À l'extérieur, un savon artisanal 100% personnalisé (forme, couleur, parfum, base). À l'intérieur du savon, caché dedans, une bague à offrir. L'acheteur choisit le modèle de bague (5 modèles disponibles) et peut y faire graver un message personnalisé. C'est la surprise cachée à l'intérieur du savon qui est le cœur différenciant du projet. Ce twist "cadeau dans le cadeau" doit être mis en avant visuellement à chaque étape clé de l'app (onboarding, accueil, configurateur, récapitulatif).
+
+IDENTITÉ VISUELLE
+Style : romantique, artisanal, premium et féminin. Typographie douce et arrondie (DM Sans ou Nunito). Illustrations handcrafted minimalistes. Jouer sur le mystère et la surprise (effets de révélation, icônes de cadeau).
+Palette :
+- Rose primaire : #F4A7C3
+- Rose foncé (CTA) : #E8559A
+- Jaune doux : #FDE68A
+- Jaune/doré accent (bague) : #F59E0B
+- Fond crème : #FFF9F0
+- Texte principal : #2D2D2D
+
+ÉCRANS À GÉNÉRER (dans cet ordre)
+
+1. ONBOARDING
+Illustration centrale d'un savon ouvert révélant une bague brillante à l'intérieur. Tagline : "Un savon. Une bague. Une surprise." Sous-titre : "Offre un cadeau unique, fait main, avec une surprise cachée dedans." Bouton "Créer mon cadeau". Utiliser des effets dorés/rosés pour suggérer le luxe accessible.
+
+2. ACCUEIL
+Hero section avec accroche "La surprise est à l'intérieur" + visuel du concept 2-en-1 (savon coupé en deux, bague visible). Section "Comment ça marche" en 3 icônes : Personnalise ton savon → Choisis ta bague → Offre la surprise. CTA "Créer mon cadeau 2-en-1". Carrousel d'inspirations. Navigation bas d'écran.
+
+--- PARTIE SAVON (barre de progression : Savon 1/4 → 4/4) ---
+
+3. ÉTAPE SAVON 1/4 — Base du savon
+Karité / Aloe Vera / Huile d'Olive / Lait de chèvre. Cartes avec icône + nom + description courte. Barre de progression rose en haut.
+
+4. ÉTAPE SAVON 2/4 — Parfum
+Lavande / Rose / Vanille / Agrumes / Sans parfum. Description olfactive sous chaque option.
+
+5. ÉTAPE SAVON 3/4 — Couleur & Forme
+Palette de cercles colorés (avec nom textuel sous chaque couleur). Puis 4 formes illustrées : Rond / Carré / Cœur / Ovale.
+
+6. ÉTAPE SAVON 4/4 — Gravure sur le savon
+Champ texte libre (max 20 caractères). Prévisualisation du texte sur le savon illustré. Bouton "Passer à la bague →"
+
+--- TRANSITION ---
+Écran de transition : "Et maintenant… la surprise cachée" avec illustration de la bague qui apparaît depuis le savon. Fond sombre, effet de révélation.
+
+--- PARTIE BAGUE (barre de progression : Bague 1/2 → 2/2) ---
+
+7. ÉTAPE BAGUE 1/2 — Choix du modèle de bague
+5 modèles illustrés (silhouettes élégantes) :
+- Anneau simple
+- Anneau torsadé
+- Bague fleur
+- Bague étoile
+- Chevalière fine
+Chaque modèle en grande carte avec nom + matière suggérée (ex : "Plaqué or rosé"). État actif : bordure dorée #F59E0B.
+
+8. ÉTAPE BAGUE 2/2 — Gravure de la bague
+Champ texte (max 15 caractères : prénom, date, mot clé). Prévisualisation de la gravure sur la bague sélectionnée. Bouton "Voir mon coffret →"
+
+9. RÉCAPITULATIF DU COFFRET
+Visuel du coffret complet : savon illustré avec, à côté, la bague choisie et sa gravure. Résumé en deux colonnes : Savon (base, parfum, couleur, forme, gravure) / Bague (modèle, gravure). Prix total. Bouton "Ajouter au panier".
+
+10. CONFIRMATION DE COMMANDE
+Animation : un savon s'ouvre et une bague scintille à l'intérieur. Message : "Votre cadeau surprise est en fabrication !" Délai estimé : 5 à 7 jours ouvrés. Bouton "Retour à l'accueil".
+
+COMPOSANTS UI À RESPECTER
+- Barre de navigation inférieure : Accueil / Créer / Mes commandes / Profil
+- Double barre de progression : rose pour savon, dorée #F59E0B pour bague
+- Cartes savon actives : bordure rose #E8559A + fond jaune pâle #FDE68A
+- Cartes bague actives : bordure dorée #F59E0B
+- Boutons arrondis border-radius max, CTA principal rose foncé #E8559A
+- Badges "Nouveau" ou "Coup de cœur" sur certains modèles de bagues
+
+ACCESSIBILITÉ (obligatoire)
+- Contraste texte/fond minimum 4.5:1 sur tous les écrans
+- Jamais d'information transmise uniquement par la couleur (toujours nom + icône)
+- Labels textuels sur toutes les bagues et formes de savon
+- Zones cliquables minimum 44×44px
+- États complets : normal / sélectionné / désactivé / focus clavier
+- Descriptions alt textuelles pour chaque modèle de bague illustré
+
+FORMAT DE SORTIE FIGMA
+- Format mobile : 390×844px (iPhone 14 standard)
+- 10 écrans nommés clairement (ex : "07_Bague_Modele", "09_Recap_Coffret")
+- Auto-layouts Figma sur tous les composants
+- Page "Composants" : boutons, cartes savon, cartes bague, barre de progression double, navigation
+- Variables de couleur Figma : groupe "Savon" (roses) + groupe "Bague" (dorés)
+- Annoter visuellement le concept 2-en-1 sur l'écran récapitulatif
