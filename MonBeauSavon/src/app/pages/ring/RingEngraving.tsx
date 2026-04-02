@@ -18,7 +18,7 @@ export function RingEngraving() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
       {/* Header */}
       <div className="bg-white px-6 pt-6 pb-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center gap-4 mb-4">
@@ -35,21 +35,24 @@ export function RingEngraving() {
       </div>
 
       {/* Content */}
-      <div className="px-6 py-6">
+      <div className="px-6 py-6 pb-24">
         <p className="text-[#2D2D2D]/70 mb-6">
           Personnalise ta bague avec un prénom, une date ou un mot clé (optionnel)
         </p>
 
         {/* Input */}
         <div className="mb-6">
+          <label htmlFor="ring-engraving-input" className="sr-only">Texte à graver sur la bague</label>
           <div className="relative">
-            <Type className="absolute left-4 top-4 w-5 h-5 text-[#F59E0B]" />
+            <Type className="absolute left-4 top-4 w-5 h-5 text-[#F59E0B]" aria-hidden="true" />
             <input
+              id="ring-engraving-input"
               type="text"
               value={engraving}
               onChange={(e) => {
                 if (e.target.value.length <= maxLength) {
                   setEngraving(e.target.value);
+                  if (navigator.vibrate) navigator.vibrate(5);
                 }
               }}
               placeholder="Ex: Sarah, 27.03.26, Love..."
@@ -57,7 +60,7 @@ export function RingEngraving() {
               maxLength={maxLength}
             />
           </div>
-          <div className="flex justify-between mt-2 px-2">
+          <div className="flex justify-between mt-2 px-2" aria-hidden="true">
             <span className="text-xs text-[#2D2D2D]/50">
               Max {maxLength} caractères
             </span>

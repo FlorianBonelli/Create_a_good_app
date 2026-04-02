@@ -47,7 +47,7 @@ export function Summary() {
   const navigate = useNavigate();
   const { giftConfig } = useGift();
 
-  const price = 49.90;
+  const price = 29.90;
 
   return (
     <div className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">

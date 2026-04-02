@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router";
-import { Sparkles, Package, Gift } from "lucide-react";
+import { Sparkles, Package, Gift, Sun, Moon } from "lucide-react";
 import { Button } from "../components/Button";
 import { BottomNav } from "../components/BottomNav";
+import { useTheme } from "../context/ThemeContext";
 
 export function Home() {
   const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
 
   const steps = [
     {
@@ -25,9 +27,22 @@ export function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFF9F0] pb-24 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-[#FFF9F0] pb-24 max-w-[390px] mx-auto">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-[#F4A7C3] to-[#E8559A] px-6 pt-12 pb-16 rounded-b-[3rem]">
+      <div className="bg-gradient-to-br from-[#F4A7C3] to-[#E8559A] px-6 pt-12 pb-16 rounded-b-[3rem] relative">
+        {/* Bouton dark mode */}
+        <button
+          onClick={toggleTheme}
+          aria-label={isDark ? "Désactiver le mode sombre" : "Activer le mode sombre"}
+          className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
+        >
+          {isDark ? (
+            <Sun className="w-5 h-5 text-white" />
+          ) : (
+            <Moon className="w-5 h-5 text-white" />
+          )}
+        </button>
+
         <h1 className="text-3xl text-white mb-3">
           Mon Beau Savon
         </h1>
@@ -91,6 +106,7 @@ export function Home() {
                         ? "text-[#F59E0B]"
                         : "text-[#2D2D2D]"
                   }`}
+                  aria-hidden="true"
                 />
               </div>
               <div className="flex-1">
@@ -101,7 +117,7 @@ export function Home() {
                   {step.description}
                 </p>
               </div>
-              <div className="text-2xl text-[#F4A7C3]">
+              <div className="text-2xl text-[#F4A7C3]" aria-hidden="true">
                 {index + 1}
               </div>
             </div>
@@ -124,7 +140,7 @@ export function Home() {
               key={index}
               className="min-w-[160px] bg-gradient-to-br from-[#F4A7C3]/30 to-[#FDE68A]/30 rounded-2xl p-4 flex flex-col items-center justify-center h-32"
             >
-              <Sparkles className="w-8 h-8 text-[#E8559A] mb-2" />
+              <Sparkles className="w-8 h-8 text-[#E8559A] mb-2" aria-hidden="true" />
               <span className="text-sm text-center text-[#2D2D2D]">
                 {item}
               </span>

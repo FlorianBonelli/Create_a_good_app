@@ -36,16 +36,27 @@ export function SoapBase() {
   const navigate = useNavigate();
   const { giftConfig, updateSoap } = useGift();
   const [selected, setSelected] = useState(giftConfig.soap.base);
+  const [showError, setShowError] = useState(false);
+
+  const handleSelect = (id: string) => {
+    setSelected(id);
+    setShowError(false);
+    if (navigator.vibrate) {
+      navigator.vibrate(10);
+    }
+  };
 
   const handleNext = () => {
     if (selected) {
       updateSoap('base', selected);
       navigate('/soap/scent');
+    } else {
+      setShowError(true);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
       {/* Header */}
       <div className="bg-white px-6 pt-6 pb-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center gap-4 mb-4">
@@ -62,7 +73,7 @@ export function SoapBase() {
       </div>
 
       {/* Content */}
-      <div className="px-6 py-6">
+      <div className="px-6 py-6 pb-24">
         <p className="text-[#2D2D2D]/70 mb-6">
           Choisis la base de ton savon artisanal
         </p>
@@ -75,7 +86,9 @@ export function SoapBase() {
             return (
               <button
                 key={base.id}
-                onClick={() => setSelected(base.id)}
+                onClick={() => handleSelect(base.id)}
+                aria-pressed={isSelected}
+                aria-describedby={`desc-${base.id}`}
                 className={`w-full text-left p-4 rounded-2xl transition-all min-h-[44px] ${
                   isSelected
                     ? 'bg-[#FDE68A] border-2 border-[#E8559A] shadow-md'
@@ -92,16 +105,17 @@ export function SoapBase() {
                       className={`w-6 h-6 ${
                         isSelected ? 'text-[#E8559A]' : 'text-[#F4A7C3]'
                       }`}
+                      aria-hidden="true"
                     />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-[#2D2D2D] mb-1">{base.name}</h3>
-                    <p className="text-sm text-[#2D2D2D]/60">
+                    <p id={`desc-${base.id}`} className="text-sm text-[#2D2D2D]/60">
                       {base.description}
                     </p>
                   </div>
                   {isSelected && (
-                    <div className="w-6 h-6 bg-[#E8559A] rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 bg-[#E8559A] rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
                       <div className="w-2 h-2 bg-white rounded-full" />
                     </div>
                   )}
@@ -113,10 +127,15 @@ export function SoapBase() {
       </div>
 
       {/* Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white px-6 py-3 shadow-lg max-w-[390px] mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 bg-white px-6 py-4 shadow-lg max-w-[390px] mx-auto border-t border-gray-100">
+        {showError && (
+          <p className="text-[#E8559A] text-sm text-center mb-2" aria-live="polite">
+            Veuillez sélectionner une option pour continuer
+          </p>
+        )}
         <Button
           onClick={handleNext}
-          disabled={!selected}
+          aria-disabled={!selected}
           className="w-full"
         >
           Continuer

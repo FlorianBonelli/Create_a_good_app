@@ -6,10 +6,10 @@ export function Onboarding() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FFF9F0] to-[#FFE4F0] flex flex-col items-center justify-center px-6 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-gradient-to-b from-[#FFF9F0] to-[#FFE4F0] flex flex-col items-center justify-center px-6 max-w-[390px] mx-auto">
       <div className="flex-1 flex flex-col items-center justify-center">
         {/* Illustration du savon avec bague */}
-        <div className="relative mb-8">
+        <div className="relative mb-8" aria-hidden="true">
           <div className="w-48 h-48 bg-gradient-to-br from-[#F4A7C3] to-[#E8559A] rounded-full flex items-center justify-center shadow-2xl">
             <div className="w-40 h-40 bg-white rounded-full flex items-center justify-center">
               <div className="relative">
@@ -39,11 +39,19 @@ export function Onboarding() {
           Créer mon cadeau
         </Button>
 
-        {/* Décoration */}
-        <div className="mt-12 flex gap-2">
+        {/* Points de pagination — accessibles */}
+        <div
+          role="tablist"
+          aria-label="Progression de l'introduction"
+          className="mt-12 flex gap-2"
+        >
           {[0, 1, 2].map((i) => (
             <div
               key={i}
+              role="tab"
+              aria-selected={i === 0}
+              aria-label={`Étape ${i + 1} sur 3`}
+              tabIndex={i === 0 ? 0 : -1}
               className={`w-2 h-2 rounded-full ${
                 i === 0 ? 'bg-[#E8559A]' : 'bg-[#F4A7C3]/50'
               }`}

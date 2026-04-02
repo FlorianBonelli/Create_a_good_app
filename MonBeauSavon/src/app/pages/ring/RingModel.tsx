@@ -47,16 +47,25 @@ export function RingModel() {
   const navigate = useNavigate();
   const { giftConfig, updateRing } = useGift();
   const [selected, setSelected] = useState(giftConfig.ring.model);
+  const [showError, setShowError] = useState(false);
+
+  const handleSelect = (id: string) => {
+    setSelected(id);
+    setShowError(false);
+    if (navigator.vibrate) navigator.vibrate(10);
+  };
 
   const handleNext = () => {
     if (selected) {
       updateRing('model', selected);
       navigate('/ring/engraving');
+    } else {
+      setShowError(true);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
       {/* Header */}
       <div className="bg-white px-6 pt-6 pb-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center gap-4 mb-4">
@@ -73,7 +82,7 @@ export function RingModel() {
       </div>
 
       {/* Content */}
-      <div className="px-6 py-6">
+      <div className="px-6 py-6 pb-24">
         <div className="bg-gradient-to-r from-[#F59E0B]/20 to-[#FDE68A]/20 rounded-2xl p-4 mb-6">
           <p className="text-[#2D2D2D]/80 text-center">
             ✨ La bague sera cachée à l'intérieur du savon
@@ -88,7 +97,9 @@ export function RingModel() {
             return (
               <button
                 key={ring.id}
-                onClick={() => setSelected(ring.id)}
+                onClick={() => handleSelect(ring.id)}
+                aria-pressed={isSelected}
+                aria-describedby={`desc-${ring.id}`}
                 className={`w-full text-left p-4 rounded-2xl transition-all min-h-[44px] relative ${
                   isSelected
                     ? 'bg-white border-2 border-[#F59E0B] shadow-lg'
@@ -111,16 +122,17 @@ export function RingModel() {
                       className={`w-8 h-8 ${
                         isSelected ? 'text-white' : 'text-[#F59E0B]'
                       }`}
+                      aria-hidden="true"
                     />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-[#2D2D2D] mb-1">{ring.name}</h3>
-                    <p className="text-sm text-[#F59E0B]">
+                    <p id={`desc-${ring.id}`} className="text-sm text-[#F59E0B]">
                       {ring.material}
                     </p>
                   </div>
                   {isSelected && (
-                    <div className="w-6 h-6 bg-[#F59E0B] rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 bg-[#F59E0B] rounded-full flex items-center justify-center flex-shrink-0" aria-hidden="true">
                       <div className="w-2 h-2 bg-white rounded-full" />
                     </div>
                   )}
@@ -132,10 +144,15 @@ export function RingModel() {
       </div>
 
       {/* Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white px-6 py-4 shadow-lg max-w-[390px] mx-auto">
+      <div className="fixed bottom-0 left-0 right-0 bg-white px-6 py-4 shadow-lg max-w-[390px] mx-auto border-t border-gray-100">
+        {showError && (
+          <p className="text-[#F59E0B] text-sm text-center mb-2" aria-live="polite">
+            Veuillez sélectionner une option pour continuer
+          </p>
+        )}
         <Button
           onClick={handleNext}
-          disabled={!selected}
+          aria-disabled={!selected}
           className="w-full bg-[#F59E0B] hover:bg-[#D97706] active:bg-[#B45309]"
         >
           Continuer

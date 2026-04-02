@@ -18,7 +18,7 @@ export function SoapEngraving() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
+    <div id="main-content" className="min-h-screen bg-[#FFF9F0] pb-8 max-w-[390px] mx-auto">
       {/* Header */}
       <div className="bg-white px-6 pt-6 pb-4 sticky top-0 z-10 shadow-sm">
         <div className="flex items-center gap-4 mb-4">
@@ -35,21 +35,24 @@ export function SoapEngraving() {
       </div>
 
       {/* Content */}
-      <div className="px-6 py-6">
+      <div className="px-6 py-6 pb-24">
         <p className="text-[#2D2D2D]/70 mb-6">
           Ajoute un message personnel (optionnel)
         </p>
 
         {/* Input */}
         <div className="mb-6">
+          <label htmlFor="soap-engraving-input" className="sr-only">Texte à graver sur le savon</label>
           <div className="relative">
-            <Type className="absolute left-4 top-4 w-5 h-5 text-[#F4A7C3]" />
+            <Type className="absolute left-4 top-4 w-5 h-5 text-[#F4A7C3]" aria-hidden="true" />
             <input
+              id="soap-engraving-input"
               type="text"
               value={engraving}
               onChange={(e) => {
                 if (e.target.value.length <= maxLength) {
                   setEngraving(e.target.value);
+                  if (navigator.vibrate) navigator.vibrate(5);
                 }
               }}
               placeholder="Ex: Avec amour, Pour toi..."
@@ -57,7 +60,7 @@ export function SoapEngraving() {
               maxLength={maxLength}
             />
           </div>
-          <div className="flex justify-between mt-2 px-2">
+          <div className="flex justify-between mt-2 px-2" aria-hidden="true">
             <span className="text-xs text-[#2D2D2D]/50">
               Max {maxLength} caractères
             </span>
